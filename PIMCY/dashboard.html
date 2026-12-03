@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard</title>
+<link rel="icon" type="favicon_pimcy.ico" href="favicon_pimcy.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14c2.5.3 4.5 2.3 4.5 5"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
+<symbol id="i-pill" viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M8.7 15.3l6.6-6.6"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 21h4"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></symbol>
+</defs></svg>
+
+<div class="app">
+
+  <nav aria-label="Principal">
+
+    <a class="logo" href="dashboard.html"><img src="PIMCY_logo_nobg.png" alt="PIMCY - Plataforma Institucional Médica Cayetano Tarruel"></a>
+    <a href="dashboard.html" class="on" aria-current="page"><svg class="i"><use href="#i-grid"/></svg>Dashboard</a>
+    <a href="estudiantes.html"><svg class="i"><use href="#i-users"/></svg>Estudiantes</a>
+    <a href="historial.html"><svg class="i"><use href="#i-file"/></svg>Historial Médico</a>
+    <a href="inventario.html"><svg class="i"><use href="#i-pill"/></svg>Inventario</a>
+    <a href="configuracion.html"><svg class="i"><use href="#i-set"/></svg>Configuración</a>
+    <a class="out" href="index.html"><svg class="i"><use href="#i-out"/></svg>Cerrar sesión</a>
+  </nav>
+
+  <main>
+    <div class="top">
+      <a class="bell" href="inventario.html" aria-label="Alertas de stock" style="color:inherit"><svg class="i m"><use href="#i-bell"/></svg><i>1</i></a>
+      <span>Dr. Alejandro Gómez</span>
+      <div class="av">AG</div>
+    </div>
+
+    <div class="hd"><h1>Dashboard General de Salud</h1></div>
+
+    <div class="sec">Cuerpo</div>
+    <div class="grid">
+
+      <div class="card blk">
+        <span class="ic"><svg class="i b"><use href="#i-plus"/></svg></span>
+        <b>Registro del estudiante</b>
+        <input id="ne" list="estudiantes" placeholder="Nombre del estudiante" aria-label="Nombre del estudiante">
+        <datalist id="estudiantes">
+          <option value="Mateo Paredes Andrade">
+          <option value="Paula Vera Mora">
+          <option value="Andrés Ruiz Andrade">
+          <option value="Ana Martínez Pérez">
+        </datalist>
+        <button class="btn s full" data-open="dlgVisita" data-copy="#ne>#ve">Registrar visita</button>
+        <small>Nueva entrada de consulta</small>
+      </div>
+
+      <div class="card blk">
+        <span class="ic"><svg class="i b"><use href="#i-users"/></svg></span>
+        <b>Estudiantes</b>
+        <a class="btn s full" href="estudiantes.html">Ir a Estudiantes</a>
+      </div>
+
+      <div class="card blk">
+        <span class="ic"><svg class="i b"><use href="#i-file"/></svg></span>
+        <b>Historial Médico</b>
+        <a class="btn s full" href="historial.html">Ver Historiales</a>
+      </div>
+
+      <div class="card blk">
+        <span class="ic"><svg class="i b"><use href="#i-pill"/></svg></span>
+        <b>Inventario</b>
+        <a class="btn s full" href="inventario.html">Ver Inventario</a>
+      </div>
+
+    </div>
+
+    <div class="card" id="retiros">
+      <div class="bar">
+        <h3>Lista de Estudiantes Retirados Hoy</h3>
+        <span style="display:flex;gap:8px">
+          <input placeholder="Aplica filtro" aria-label="Filtrar" data-filter="#retiros">
+          <button class="btn s" data-toast="Lista actualizada">Actualizar</button>
+        </span>
+      </div>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th>Nombre del Estudiante</th><th>Curso/Grado</th><th>Hora de Retiro</th><th>Motivo del Retiro</th><th>Aprobación</th></tr>
+          </thead>
+          <tbody>
+            <tr data-item>
+              <td>Mateo Paredes Andrade</td><td>8vo de Básica A</td><td>09:00</td><td>Fiebre</td>
+              <td><label class="chk" aria-label="Aprobar retiro"><input type="checkbox" checked><svg class="i x"><use href="#i-check"/></svg></label></td>
+            </tr>
+            <tr data-item>
+              <td>Andrés Ruiz Andrade</td><td>8vo de Básica B</td><td>17:00</td><td>Cefalea</td>
+              <td><label class="chk" aria-label="Aprobar retiro"><input type="checkbox" checked><svg class="i x"><use href="#i-check"/></svg></label></td>
+            </tr>
+            <tr data-item>
+              <td>Paula Vera Mora</td><td>8vo de Básica A</td><td>16:00</td><td>Cita externa</td>
+              <td><label class="chk" aria-label="Aprobar retiro"><input type="checkbox" checked><svg class="i x"><use href="#i-check"/></svg></label></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<dialog class="md" id="dlgVisita" aria-label="Registrar visita">
+  <form data-demo="Visita registrada (demostración)">
+    <h3>Registrar visita</h3>
+    <div class="fg">
+      <label class="w">Estudiante<input id="ve" name="estudiante" list="estudiantes" required></label>
+      <label class="w">Motivo de consulta<input name="motivo" required></label>
+      <label class="w">Síntomas<textarea name="sint"></textarea></label>
+      <label class="w">Signos vitales (PA, FC, T, SpO2)<input name="signos"></label>
+      <label>Diagnóstico<input name="diag"></label>
+      <label>Tratamiento<input name="trat"></label>
+      <label>Medicamentos administrados<input name="med"></label>
+      <label>Recomendaciones<input name="rec"></label>
+      <label class="w">Observaciones de la doctora<textarea name="obs"></textarea></label>
+      <label>Próxima cita o seguimiento<input type="date" name="prox"></label>
+      <label>Retirar al estudiante del colegio<input type="checkbox" name="ret" style="width:auto;justify-self:start"></label>
+      <label>Hora de retiro<input type="time" name="hret"></label>
+    </div>
+    <div class="ft">
+      <button type="button" class="btn g" data-close>Cancelar</button>
+      <button class="btn">Registrar visita</button>
+    </div>
+  </form>
+</dialog>
+<script>
+
+function toast(t) {
+  const e = document.createElement('div');
+  e.className = 'toast';
+  e.setAttribute('role', 'status');
+  e.textContent = t;
+  document.body.append(e);
+  setTimeout(() => e.remove(), 2400);
+}
+
+document.querySelector('[data-filter]').oninput = e => {
+  const q = e.target.value.toLowerCase().trim();
+  document.querySelectorAll('#retiros [data-item]').forEach(tr => {
+    tr.hidden = !tr.textContent.toLowerCase().includes(q);
+  });
+};
+
+document.querySelector('[data-toast]').onclick = e => toast(e.currentTarget.dataset.toast);
+
+const dlg = document.getElementById('dlgVisita');
+document.querySelector('[data-open]').onclick = () => {
+  document.getElementById('ve').value = document.getElementById('ne').value;
+  dlg.showModal();
+};
+dlg.querySelector('[data-close]').onclick = () => dlg.close();
+dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
+dlg.querySelector('form').onsubmit = e => {
+  e.preventDefault();
+  toast('Visita registrada (demostración)');
+  dlg.close();
+};
+</script>
+<script src="perfil.js"></script>
+</body>
+</html>

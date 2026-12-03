@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iniciar sesión</title>
+<link rel="icon" type="favicon_pimcy.ico" href="favicon_pimcy.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+</defs></svg>
+
+<div class="lg">
+
+  <section class="lg-brand">
+    <div class="logo"><img src="PIMCY_logo_nobg.png" alt="PIMCY - Plataforma Institucional Médica Cayetano Tarruel"></div>
+    <q>Tu salud, nuestra prioridad</q>
+    <p>Unidad Educativa Cayetano Tarruell</p>
+  </section>
+
+  <section class="lg-side">
+    <form class="lg-card" id="login" action="dashboard.html" autocomplete="off">
+      <div class="logo"><img src="PIMCY_logo_nobg.png" alt="PIMCY"></div>
+      <h2>Iniciar sesión</h2>
+      <p class="sm">Accede a tu cuenta para continuar</p>
+
+      <label class="ipt">
+        <svg class="i"><use href="#i-user"/></svg>
+        <input name="u" placeholder="Usuario o correo" aria-label="Usuario o correo" required>
+      </label>
+      <label class="ipt">
+        <svg class="i"><use href="#i-lock"/></svg>
+        <input name="p" type="password" placeholder="Contraseña" aria-label="Contraseña" required>
+      </label>
+
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn full">Ingresar</button>
+      <p class="sm" style="text-align:center;margin:0">Acceso de demostración: admin@uect.edu.ec / pimcy2026</p>
+    </form>
+  </section>
+
+</div>
+<script>
+const login = document.getElementById('login');
+login.addEventListener('submit', e => {
+  e.preventDefault();
+  const u = login.u.value.trim().toLowerCase();
+  if ((u === 'admin@uect.edu.ec' || u === 'admin') && login.p.value === 'pimcy2026') {
+    location.href = 'dashboard.html';
+  } else {
+    document.getElementById('err').textContent = 'Usuario o contraseña incorrectos.';
+  }
+});
+</script>
+</body>
+</html>
