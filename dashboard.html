@@ -114,7 +114,7 @@
 </div>
 
 <dialog class="md" id="dlgVisita" aria-label="Registrar visita">
-  <form data-demo="Visita registrada (demostración)">
+  <form data-demo="Visita registrada">
     <h3>Registrar visita</h3>
     <div class="fg">
       <label class="w">Estudiante<input id="ve" name="estudiante" list="estudiantes" required></label>
@@ -154,7 +154,32 @@ document.querySelector('[data-filter]').oninput = e => {
   });
 };
 
-document.querySelector('[data-toast]').onclick = e => toast(e.currentTarget.dataset.toast);
+const cursos = {
+  'mateo paredes andrade': '8vo de Básica A',
+  'paula vera mora': '8vo de Básica A',
+  'andrés ruiz andrade': '8vo de Básica B',
+  'ana martínez pérez': '1ero de Bachillerato A'
+};
+const pendientes = [];
+
+function agregarRetiro(r) {
+  const tr = document.createElement('tr');
+  tr.setAttribute('data-item', '');
+  [r.nombre, r.curso, r.hora, r.motivo].forEach(t => {
+    const td = document.createElement('td');
+    td.textContent = t;
+    tr.append(td);
+  });
+  const td = document.createElement('td');
+  td.innerHTML = '<label class="chk" aria-label="Aprobar retiro"><input type="checkbox" checked><svg class="i x"><use href="#i-check"/></svg></label>';
+  tr.append(td);
+  document.querySelector('#retiros tbody').append(tr);
+}
+
+document.querySelector('[data-toast]').onclick = e => {
+  pendientes.splice(0).forEach(agregarRetiro);
+  toast(e.currentTarget.dataset.toast);
+};
 
 const dlg = document.getElementById('dlgVisita');
 document.querySelector('[data-open]').onclick = () => {
@@ -165,7 +190,19 @@ dlg.querySelector('[data-close]').onclick = () => dlg.close();
 dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
 dlg.querySelector('form').onsubmit = e => {
   e.preventDefault();
-  toast('Visita registrada (demostración)');
+  const f = e.target;
+  const nombre = f.estudiante.value.trim();
+  if (f.ret.checked) {
+    const ahora = new Date();
+    pendientes.push({
+      nombre: nombre,
+      curso: cursos[nombre.toLowerCase()] || '-',
+      hora: f.hret.value || String(ahora.getHours()).padStart(2, '0') + ':' + String(ahora.getMinutes()).padStart(2, '0'),
+      motivo: f.motivo.value.trim()
+    });
+  }
+  toast('Visita registrada');
+  f.reset();
   dlg.close();
 };
 </script>
