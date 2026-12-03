@@ -137,7 +137,7 @@
 </div>
 
 <dialog class="md" id="dlgNuevo" aria-label="Nuevo estudiante">
-  <form data-demo="Estudiante guardado (demostración)">
+  <form data-demo="Estudiante guardado">
     <h3>Nuevo estudiante</h3>
     <div class="fg">
       <label class="w">Nombres y apellidos<input name="nombres" required></label>
@@ -191,7 +191,7 @@ dlg.querySelector('[data-close]').onclick = () => dlg.close();
 dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
 dlg.querySelector('form').onsubmit = e => {
   e.preventDefault();
-  toast('Estudiante guardado (demostración)');
+  toast('Estudiante guardado');
   dlg.close();
 };
 </script>
