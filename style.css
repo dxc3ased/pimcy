@@ -80,32 +80,31 @@ html{scroll-behavior:smooth}
 .par a{display:block;background:var(--soft);border:1px solid transparent;border-radius:10px;padding:10px;text-decoration:none;color:var(--tx)}
 .par a:hover{border-color:var(--pr2)}
 
-/* ===== Añadidos para la versión HTML-first ===== */
-/* Iconos (sprite SVG inline en cada página) */
 .i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .i.b{width:46px;height:46px}.i.m{width:22px;height:22px}.i.x{width:14px;height:14px}
-/* Ventanas modales con <dialog> */
+
 dialog.md{border:0;margin:auto;color:var(--tx)}
 dialog::backdrop{background:#0b1b3380}
-/* Pestañas solo con CSS (radio + :checked) */
+
 .tabset>input{position:absolute;opacity:0;pointer-events:none}
 .tabset .tabs label{background:var(--soft);color:var(--pr);padding:10px 18px;border-radius:10px 10px 0 0;font-weight:600;cursor:pointer}
 .tabset .panel{display:none}
 #t1:checked~#p1,#t2:checked~#p2,#t3:checked~#p3,#t4:checked~#p4,#t5:checked~#p5{display:block}
 #t1:checked~.tabs label[for=t1],#t2:checked~.tabs label[for=t2],#t3:checked~.tabs label[for=t3],#t4:checked~.tabs label[for=t4],#t5:checked~.tabs label[for=t5]{background:var(--navy);color:#fff}
-/* Casilla de aprobación solo con CSS */
+
 .chk{position:relative}
 .chk input{position:absolute;opacity:0;width:0;height:0}
 .chk:has(input:checked){background:var(--ok);border-color:var(--ok)}
 .chk:has(input:focus-visible){outline:2px solid var(--pr2);outline-offset:2px}
-/* Visitas desplegables */
+
 .visita{background:#f8fbfe;border:1px solid var(--ln);border-radius:12px;padding:10px 14px;margin-top:10px}
 .visita summary{display:flex;gap:12px;align-items:center}
 .visita summary .inf{flex:1;min-width:0}.visita summary small{display:block;color:var(--mu);font-weight:400}
 .visita .fi{margin-top:10px}.visita .acts{display:flex;gap:8px;margin-top:10px}
 .sp{margin-top:10px}
-/* Logo (imagen img/logo.png). multiply hace que el fondo claro de la imagen se funda con el de la página */
+
 .logo img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
 nav .logo{display:block;margin:0 0 18px}nav .logo img{max-width:190px;margin:0 auto}
 .lg-brand .logo img{max-width:420px}
 .lg-card .logo{display:block}.lg-card .logo img{max-width:210px;margin:0 auto}
+.av.lg{min-height:0;grid-template-columns:none}
